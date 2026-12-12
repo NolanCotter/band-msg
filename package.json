@@ -15,7 +15,7 @@
     "@neondatabase/serverless": "^1.0.1",
     "@react-stately/utils": "^3.11.0",
     "@sveltejs/adapter-vercel": "^6.3.3",
-    "@sveltejs/kit": "2.53.4",
+    "@sveltejs/kit": "^2.60.1",
     "@tailwindcss/typography": "^0.5.19",
     "@types/ws": "^8.18.1",
     "@untitledui/icons": "^0.0.21",
@@ -23,14 +23,14 @@
     "@vercel/speed-insights": "^2.0.0",
     "bits-ui": "^2.16.3",
     "clsx": "^2.1.1",
-    "convex": "^1.33.1",
+    "convex": "^1.41.0",
     "firebase": "^12.10.0",
     "postgres": "^3.4.8",
     "pusher": "^5.3.2",
     "pusher-js": "^8.4.0",
     "react-aria-components": "^1.16.0",
     "shadcn-svelte": "^1.2.1",
-    "svelte": "^5.39.6",
+    "svelte": "^5.55.7",
     "tailwind-merge": "^3.5.0",
     "tailwindcss-animate": "^1.0.7",
     "tailwindcss-react-aria-components": "^2.0.1",
@@ -53,7 +53,7 @@
   },
   "overrides": {
     "cookie": "^1.1.1",
-    "devalue": "^5.6.4",
-    "tar": "^7.5.13"
+    "devalue": "^5.9.3",
+    "tar": "^7.5.24"
   }
 }
