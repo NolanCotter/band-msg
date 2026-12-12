@@ -1,44 +1,26 @@
-name: Sync Reports to Issues
-
+name: Report queue summary
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
-
+    - cron: '0 */6 * * *'
+permissions:
+  contents: read
 jobs:
-  sync-reports:
+  summary:
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Fetch Reports from Convex
-        run: node scripts/fetch-reports.js
+          node-version: 24
+      - run: node --test scripts/fetch-reports.test.js
+      - name: Summarize configured deployment
         env:
           CONVEX_URL: ${{ secrets.CONVEX_URL }}
-
-      - name: Create Pull Request with Reports
-        uses: peter-evans/create-pull-request@v6
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "Update bug reports from Convex"
-          title: "Bug Reports Update $(date +'%Y-%m-%d %H:%M')"
-          body: |
-            ## Bug Reports from Convex
-            
-            This PR syncs the latest bug reports from the Convex database.
-            
-            See attached REPORTS.md for the full list.
-          branch: reports/update
-          delete-branch: true
-          add-paths: |
-            REPORTS.md
+          CONVEX_ADMIN_TOKEN: ${{ secrets.CONVEX_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$CONVEX_URL" ] || [ -z "$CONVEX_ADMIN_TOKEN" ]; then
+            echo 'Report sync is unconfigured. See REPORTS.md.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node scripts/fetch-reports.js

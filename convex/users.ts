@@ -174,3 +174,14 @@ export const resolveReport = internalMutation({
     return { success: true };
   },
 });
+
+/** Only return status categories to the reporting workflow. */
+export const reportStatuses = query({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, args) => {
+    const user = await getUserByToken(ctx, args.sessionToken);
+    if (!user || user.role !== "admin") throw new Error("Unauthorized");
+    const reports = await ctx.db.query("reports").collect();
+    return reports.map(({ status }) => ({ status: status ?? "pending" }));
+  },
+});

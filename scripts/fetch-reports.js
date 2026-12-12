@@ -1,67 +1,40 @@
-const { convexUrl } = require('esbuild');
-const fs = require('fs');
-const path = require('path');
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
-async function fetchReports() {
-  const convexUrl = process.env.CONVEX_URL;
-  
-  if (!convexUrl) {
-    console.error('CONVEX_URL not set');
-    process.exit(1);
+// Emit counts only. Report messages and usernames must stay in Convex.
+export function summarize(rows) {
+  if (!Array.isArray(rows)) throw new Error('Invalid report list');
+  const counts = {pending: 0, reviewed: 0, resolved: 0, other: 0};
+  for (const row of rows) {
+    const status = row.status ?? 'pending';
+    counts[Object.hasOwn(counts, status) ? status : 'other']++;
   }
-
-  console.log('Fetching reports from Convex:', convexUrl);
-
-  // For admin queries, we need to use the Convex HTTP API
-  // This is a simplified version - in production you'd want to use the Convex SDK
-  
-  const response = await fetch(`${convexUrl}/api/getReports`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      queries: {},
-      args: {},
-    }),
-  });
-
-  // Generate markdown report
-  const now = new Date().toISOString();
-  
-  let markdown = `# Bug Reports\n\n`;
-  markdown += `> Generated: ${now}\n\n`;
-  markdown += `---\n\n`;
-  markdown += `## Reports\n\n`;
-  markdown += `| # | Username | Message | Status | Created |\n`;
-  markdown += `|---|----------|---------|--------|--------|\n`;
-
-  // Placeholder data - in production this would be populated from Convex
-  const reports = [];
-  
-  if (reports.length === 0) {
-    markdown += `| - | No reports | - | - | - |\n`;
-  } else {
-    reports.forEach((report, index) => {
-      markdown += `| ${index + 1} | ${report.username} | ${report.message.substring(0, 50)}... | ${report.status} | ${new Date(report.createdAt).toLocaleDateString()} |\n`;
-    });
-  }
-
-  markdown += `\n---\n\n`;
-  markdown += `## How to Fix\n\n`;
-  markdown += `1. Review the reports above\n`;
-  markdown += `2. Fix the issues in the codebase\n`;
-  markdown += `3. Mark reports as resolved using: \`npx convex run users:resolveReport --arg '{"reportId": "...", "status": "resolved"}'\`\n\n`;
-  markdown += `## Quick Links\n\n`;
-  markdown += `- [Convex Dashboard](https://dashboard.convex.dev)\n`;
-  markdown += `- [App Deployment](https://vercel.com)\n`;
-
-  // Write to REPORTS.md
-  const outputPath = path.join(process.cwd(), 'REPORTS.md');
-  fs.writeFileSync(outputPath, markdown);
-  
-  console.log(`Reports written to ${outputPath}`);
-  console.log(`Found ${reports.length} reports`);
+  return ['## Report queue', '', '| Status | Count |', '|---|---:|',
+    ...Object.entries(counts).map(([status, n]) => `| ${status} | ${n} |`), ''].join('\n');
 }
 
-fetchReports().catch(console.error);
+export async function fetchSummary(url, token, request = fetch) {
+  if (!url || !token) throw new Error('Configure CONVEX_URL and CONVEX_ADMIN_TOKEN');
+  const endpoint = new URL('/api/query', url);
+  if (endpoint.protocol !== 'https:') throw new Error('HTTPS required');
+  const response = await request(endpoint, {
+    method: 'POST', redirect: 'error',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({path: 'users:reportStatuses', args: {sessionToken: token}, format: 'json'})
+  });
+  if (!response.ok) throw new Error(`Convex HTTP ${response.status}`);
+  const result = await response.json();
+  if (result.status !== 'success') throw new Error('Report query failed. Check deployment and admin session.');
+  return summarize(result.value);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const summary = await fetchSummary(process.env.CONVEX_URL, process.env.CONVEX_ADMIN_TOKEN);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+    else writeFileSync('REPORT-SUMMARY.md', summary);
+  } catch {
+    console.error('Could not retrieve report counts. Check configuration and admin session.');
+    process.exitCode = 1;
+  }
+}

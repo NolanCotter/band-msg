@@ -1,7 +1,14 @@
 # Bug Reports
 
-> **Generated:** $(date)
-> **Source:** Convex Database
+This file tracks reviewed issues manually. The report queue workflow
+publishes aggregate status counts in its Actions summary. Report text
+and usernames stay in Convex.
+
+Deploy the `users:reportStatuses` query and configure `CONVEX_URL` and
+`CONVEX_ADMIN_TOKEN` (an active application admin session, not a deployment
+key) to enable the workflow. Without both secrets it runs fixture tests
+and reports that sync is unconfigured. Expired sessions fail the query.
+For a local summary use `node scripts/fetch-reports.js`.
 
 ---
 
