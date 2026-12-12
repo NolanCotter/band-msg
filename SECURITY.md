@@ -40,6 +40,20 @@ Firebase client API keys are different from traditional API keys:
 
 Reference: [Firebase Security Documentation](https://firebase.google.com/docs/projects/api-keys)
 
+## Dependency Audit Posture
+
+As of 2026-12-12, `npm audit` reports 15 vulnerabilities (6 low,
+4 moderate, 5 high, 0 critical) against the pinned `package-lock.json`.
+All non-breaking fixes have been applied. The remainder all require
+breaking major upgrades — `@sveltejs/kit` 2→3, `firebase` 12→13,
+`@tailwindcss/typography`, and nested build-tooling advisories
+(esbuild/glob/minimatch via Vite/Vercel tooling, not shipped runtime
+code) — so they are tracked as a deliberate migration project rather
+than applied with `npm audit fix --force`. Nothing in this repo's
+docs promises a zero-audit build; the deploy gate is the Vitest +
+production build + health-check CI, which must pass after any future
+major upgrade.
+
 ## Reporting Security Issues
 
 Please do not open a public issue for suspected vulnerabilities.
