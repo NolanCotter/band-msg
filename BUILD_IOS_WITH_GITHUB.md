@@ -1,19 +1,15 @@
 # Build BandChat IPA From Windows
 
-This project already contains an iOS Xcode app. The GitHub Actions workflow is at `.github/workflows/ios-ipa.yml`.
+The default branch currently contains the web app. It does not include the
+native Xcode project or Podfile needed to produce a signed IPA.
 
-## 1. Put this folder in a GitHub repo
+## 1. Select a checkout with native sources
 
-Run these commands in `C:\Users\nolan\Downloads\BandChat\src`:
-
-```powershell
-git init
-git add .
-git commit -m "Add iOS GitHub Actions build"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
-```
+The manual workflow at `.github/workflows/ios-ipa.yml` expects
+`BandChat.xcodeproj` and `Podfile` in the checkout root and a shared
+`BandChat` scheme. CocoaPods generates `BandChat.xcworkspace`.
+Run it only on a trusted ref containing those files. The workflow checks
+for both inputs before reading signing material.
 
 ## 2. Add GitHub repository secrets
 

@@ -29,12 +29,20 @@ jobs:
       BUNDLE_IDENTIFIER: app.vercel.band-msg
       ARCHIVE_PATH: ${{ github.workspace }}/build/BandChat.xcarchive
       EXPORT_PATH: ${{ github.workspace }}/build/export
-      KEYCHAIN_PATH: ${{ runner.temp }}/bandchat-signing.keychain-db
-      PROFILE_PATH: ${{ runner.temp }}/BandChat.mobileprovision
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check native checkout and set temporary paths
+        run: |
+          set -eu
+          if [[ ! -f Podfile || ! -d BandChat.xcodeproj ]]; then
+            echo "::error::This ref needs the native BandChat.xcodeproj and Podfile. See BUILD_IOS_WITH_GITHUB.md."
+            exit 1
+          fi
+          echo "KEYCHAIN_PATH=$RUNNER_TEMP/bandchat-signing.keychain-db" >> "$GITHUB_ENV"
+          echo "PROFILE_PATH=$RUNNER_TEMP/BandChat.mobileprovision" >> "$GITHUB_ENV"
 
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
@@ -175,5 +183,5 @@ jobs:
       - name: Clean up signing assets
         if: always()
         run: |
-          security delete-keychain "$KEYCHAIN_PATH" || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision" || true
+          if [[ -n "$KEYCHAIN_PATH" ]]; then security delete-keychain "$KEYCHAIN_PATH" || true; fi
+          if [[ -n "$PROFILE_UUID" ]]; then rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"; fi
