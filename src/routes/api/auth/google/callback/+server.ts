@@ -13,12 +13,10 @@ import { getSessionBinding } from '#lib/server/request.js';
 import { api } from "../../../../../../convex/_generated/api";
 import crypto from 'node:crypto';
 import { getConvexHttpClient } from "#lib/server/convex.js";
-import { env } from '$env/dynamic/private';
+import { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } from '$app/env/private';
 
 export const GET: RequestHandler = async ({ url, cookies, request }) => {
-  const GOOGLE_CLIENT_ID = env.GOOGLE_CLIENT_ID || '';
-  const GOOGLE_CLIENT_SECRET = env.GOOGLE_CLIENT_SECRET || '';
-  const GOOGLE_REDIRECT_URI = env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
+  const redirectUri = GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
   
   const code = url.searchParams.get('code');
   const error = url.searchParams.get('error');
@@ -56,7 +54,7 @@ export const GET: RequestHandler = async ({ url, cookies, request }) => {
         code,
         client_id: GOOGLE_CLIENT_ID,
         client_secret: GOOGLE_CLIENT_SECRET,
-        redirect_uri: GOOGLE_REDIRECT_URI,
+        redirect_uri: redirectUri,
         grant_type: 'authorization_code'
       })
     });
