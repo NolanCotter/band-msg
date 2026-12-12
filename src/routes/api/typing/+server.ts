@@ -5,9 +5,9 @@ import {
   getUserBySession,
   startTyping,
   stopTyping
-} from "$lib/server/db";
-import { getClientIp } from "$lib/server/request";
-import { triggerTyping } from "$lib/server/pusher";
+} from "#lib/server/db.js";
+import { getClientIp } from "#lib/server/request.js";
+import { triggerTyping } from "#lib/server/pusher.js";
 
 const TYPING_POST_IP_MAX_ATTEMPTS = 500;
 const TYPING_POST_USER_MAX_ATTEMPTS = 180;

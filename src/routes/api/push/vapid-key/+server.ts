@@ -1,4 +1,4 @@
-import { ensureServerEnv } from "$lib/server/env";
+import { ensureServerEnv } from "#lib/server/env.js";
 
 const toJson = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

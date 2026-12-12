@@ -3,7 +3,7 @@
   import { Drawer } from 'vaul-svelte';
   import { fade } from 'svelte/transition';
   import { apiGet, apiPost } from '../utils/api';
-  import { parseMarkdown } from '$lib/markdown';
+  import { parseMarkdown } from '#lib/markdown.js';
   import { vibrateSuccess } from '../utils/haptics';
   import Avatar from './Avatar.svelte';
 

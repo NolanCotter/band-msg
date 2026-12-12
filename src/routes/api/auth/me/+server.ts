@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { clearSessionCookie, expiresAtMs, setSessionCookie } from '$lib/server/auth';
-import { refreshSessionExpiry } from '$lib/server/db';
-import { getSessionBinding } from '$lib/server/request';
+import { clearSessionCookie, expiresAtMs, setSessionCookie } from '#lib/server/auth.js';
+import { refreshSessionExpiry } from '#lib/server/db.js';
+import { getSessionBinding } from '#lib/server/request.js';
 import { api } from "../../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 
 export const GET: RequestHandler = async ({ cookies, locals, request }) => {
   const sessionToken = locals.sessionToken;

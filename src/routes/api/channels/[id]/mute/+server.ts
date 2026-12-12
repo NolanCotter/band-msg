@@ -1,4 +1,4 @@
-import { setChannelMuted, getMutedChannelIds } from "$lib/server/db";
+import { setChannelMuted, getMutedChannelIds } from "#lib/server/db.js";
 
 const toJson = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

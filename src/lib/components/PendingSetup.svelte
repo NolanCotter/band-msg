@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { browser } from '$app/environment';
-  import { apiPost } from '$lib/utils/api';
+  import { browser } from '$app/env';
+  import { apiPost } from '#lib/utils/api.js';
 
   let username = '';
   let displayName = '';

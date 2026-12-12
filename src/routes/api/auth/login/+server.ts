@@ -4,11 +4,11 @@ import {
   getAuthBridgeSecret,
   hashPassword,
   setSessionCookie
-} from "$lib/server/auth";
-import { clearRateLimit, consumeRateLimit } from "$lib/server/db";
-import { delayMs, getClientIp, getSessionBinding } from "$lib/server/request";
+} from "#lib/server/auth.js";
+import { clearRateLimit, consumeRateLimit } from "#lib/server/db.js";
+import { delayMs, getClientIp, getSessionBinding } from "#lib/server/request.js";
 import { api } from "../../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 
 const LOGIN_IP_MAX_ATTEMPTS = 30;
 const LOGIN_ACCOUNT_MAX_ATTEMPTS = 10;
@@ -85,7 +85,7 @@ export const POST = async ({ request, cookies }: any) => {
       
       // Sync to SQL so /api/auth/me works
       try {
-        const { getSqlClient } = await import('$lib/server/db');
+        const { getSqlClient } = await import('#lib/server/db.js');
         const sql = getSqlClient();
         
         // Find or create user in SQL

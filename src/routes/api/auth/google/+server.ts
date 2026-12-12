@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { env } from '$env/dynamic/private';
-import { createGoogleOAuthState, setGoogleOAuthStateCookie } from '$lib/server/auth';
+import { createGoogleOAuthState, setGoogleOAuthStateCookie } from '#lib/server/auth.js';
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
   const GOOGLE_CLIENT_ID = env.GOOGLE_CLIENT_ID || '';
@@ -29,5 +29,5 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   });
 
   const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-  throw redirect(302, authUrl);
+  throw redirect(302, authUrl, { external: true });
 };

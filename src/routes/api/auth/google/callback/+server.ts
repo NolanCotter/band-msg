@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSqlClient } from '$lib/server/db';
+import { getSqlClient } from '#lib/server/db.js';
 import {
   clearGoogleOAuthStateCookie,
   createSessionToken,
@@ -8,11 +8,11 @@ import {
   expiresAtMs,
   getAuthBridgeSecret,
   getGoogleOAuthState
-} from '$lib/server/auth';
-import { getSessionBinding } from '$lib/server/request';
+} from '#lib/server/auth.js';
+import { getSessionBinding } from '#lib/server/request.js';
 import { api } from "../../../../../../convex/_generated/api";
 import crypto from 'node:crypto';
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 import { env } from '$env/dynamic/private';
 
 export const GET: RequestHandler = async ({ url, cookies, request }) => {

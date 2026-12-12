@@ -2,11 +2,11 @@ import {
   getAuthBridgeSecret,
   hashPassword,
   isRegistrationEnabled
-} from "$lib/server/auth";
-import { consumeRateLimit } from "$lib/server/db";
-import { getClientIp } from "$lib/server/request";
+} from "#lib/server/auth.js";
+import { consumeRateLimit } from "#lib/server/db.js";
+import { getClientIp } from "#lib/server/request.js";
 import { api } from "../../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 
 const REGISTER_USERNAME_PATTERN = /^[a-zA-Z0-9_-]{3,20}$/;
 const REGISTER_IP_MAX_ATTEMPTS = 4;

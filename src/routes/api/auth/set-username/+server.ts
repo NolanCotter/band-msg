@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAuthBridgeSecret } from '$lib/server/auth';
-import { getSqlClient, getUserBySession } from '$lib/server/db';
-import { getSessionBinding } from '$lib/server/request';
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getAuthBridgeSecret } from '#lib/server/auth.js';
+import { getSqlClient, getUserBySession } from '#lib/server/db.js';
+import { getSessionBinding } from '#lib/server/request.js';
+import { getConvexHttpClient } from "#lib/server/convex.js";
 import { api } from "../../../../../convex/_generated/api";
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_-]{3,20}$/;

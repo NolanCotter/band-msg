@@ -1,8 +1,8 @@
-import { clearSessionCookie } from "$lib/server/auth";
-import { logoutSession } from "$lib/server/db";
-import { getSessionBinding } from "$lib/server/request";
+import { clearSessionCookie } from "#lib/server/auth.js";
+import { logoutSession } from "#lib/server/db.js";
+import { getSessionBinding } from "#lib/server/request.js";
 import { api } from "../../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 
 const toJson = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

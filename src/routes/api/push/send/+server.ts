@@ -1,7 +1,7 @@
 import webPush from 'web-push';
-import { getAllPushSubscriptions } from "$lib/server/db";
-import { getUserBySession } from "$lib/server/db";
-import { ensureServerEnv } from "$lib/server/env";
+import { getAllPushSubscriptions } from "#lib/server/db.js";
+import { getUserBySession } from "#lib/server/db.js";
+import { ensureServerEnv } from "#lib/server/env.js";
 
 const toJson = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

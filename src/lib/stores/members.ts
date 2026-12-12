@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
 import { apiGet } from '../utils/api';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 type Member = {
   id: string;

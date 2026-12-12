@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { api } from "../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
-import { consumeRateLimit } from '$lib/server/db';
-import { getClientIp } from '$lib/server/request';
+import { getConvexHttpClient } from "#lib/server/convex.js";
+import { consumeRateLimit } from '#lib/server/db.js';
+import { getClientIp } from '#lib/server/request.js';
 
 const REPORT_IP_MAX_ATTEMPTS = 5;
 const REPORT_USER_MAX_ATTEMPTS = 3;

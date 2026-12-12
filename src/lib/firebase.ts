@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { registerServiceWorker } from './registerServiceWorker';
 import { apiGet, apiPost } from './utils/api';
 

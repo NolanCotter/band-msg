@@ -1,5 +1,5 @@
-import { consumeRateLimit, deleteChannel } from "$lib/server/db";
-import { getClientIp } from "$lib/server/request";
+import { consumeRateLimit, deleteChannel } from "#lib/server/db.js";
+import { getClientIp } from "#lib/server/request.js";
 
 const CHANNEL_DELETE_IP_MAX_ATTEMPTS = 10;
 const CHANNEL_DELETE_USER_MAX_ATTEMPTS = 5;

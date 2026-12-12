@@ -1,5 +1,5 @@
-import { consumeRateLimit, createChannel, listChannels } from "$lib/server/db";
-import { getClientIp } from "$lib/server/request";
+import { consumeRateLimit, createChannel, listChannels } from "#lib/server/db.js";
+import { getClientIp } from "#lib/server/request.js";
 
 const CHANNEL_CREATE_IP_MAX_ATTEMPTS = 10;
 const CHANNEL_CREATE_USER_MAX_ATTEMPTS = 3;
