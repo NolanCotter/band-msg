@@ -1,4 +1,4 @@
-import { writeFileSync } from 'fs';
+import { existsSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { config } from 'dotenv';
@@ -91,6 +91,15 @@ self.addEventListener('notificationclick', (event) => {
 
 // Write the service worker to public directory
 const outputPath = join(__dirname, '..', 'public', 'firebase-messaging-sw.js');
+
+// With no Firebase env configured at all, never clobber an existing
+// generated file: a bare `npm run build` must not strip the committed
+// config. Regeneration still happens whenever at least one var is set.
+if (missingVars.length === Object.keys(firebaseConfig).length && existsSync(outputPath)) {
+  console.warn('⚠️  No Firebase environment variables found; leaving existing firebase-messaging-sw.js unchanged.');
+  process.exit(0);
+}
+
 writeFileSync(outputPath, serviceWorkerContent, 'utf-8');
 
 console.log('✅ Firebase service worker generated successfully!');
