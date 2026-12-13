@@ -1,5 +1,5 @@
 import { json } from "@sveltejs/kit";
-import { createEvent, deleteEvent, listEvents, respondToEvent, updateEvent } from "$lib/server/db";
+import { createEvent, deleteEvent, listEvents, respondToEvent, updateEvent } from "#lib/server/db.js";
 
 export async function GET({ url, locals }: any) {
   const sessionToken = locals.sessionToken;

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { neon } from "@neondatabase/serverless";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { ensureServerEnv } from "./env";
 
 type AppUser = {
@@ -16,7 +16,7 @@ type Result<T> =
   | { ok: true; value: T }
   | { ok: false; code: number; error: string };
 
-let sqlClient: ReturnType<typeof neon> | null = null;
+let sqlClient: NeonQueryFunction<false, false> | null = null;
 
 function getSqlClient() {
   if (!sqlClient) {

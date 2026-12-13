@@ -1,4 +1,4 @@
-import { getSqlClient, getUserBySession } from "$lib/server/db";
+import { getSqlClient, getUserBySession } from "#lib/server/db.js";
 
 const toJson = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import crypto from 'node:crypto';
-import { getAuthBridgeSecret, hashPassword, isPasswordResetEnabled, isPasswordResetTokenFormat } from '$lib/server/auth';
-import { consumeRateLimit } from '$lib/server/db';
-import { getClientIp } from '$lib/server/request';
+import { getAuthBridgeSecret, hashPassword, isPasswordResetEnabled, isPasswordResetTokenFormat } from '#lib/server/auth.js';
+import { consumeRateLimit } from '#lib/server/db.js';
+import { getClientIp } from '#lib/server/request.js';
 import { api } from '../../../../../convex/_generated/api';
-import { getConvexHttpClient } from '$lib/server/convex';
+import { getConvexHttpClient } from '#lib/server/convex.js';
 
 const RESET_PASSWORD_IP_MAX_ATTEMPTS = 5;
 const RESET_PASSWORD_TOKEN_MAX_ATTEMPTS = 5;

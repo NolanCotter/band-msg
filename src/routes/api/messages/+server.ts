@@ -5,11 +5,11 @@ import {
   getUserBySession,
   listMessages,
   sendMessage
-} from "$lib/server/db";
-import { triggerNewMessage, triggerMessageDeleted } from "$lib/server/pusher";
+} from "#lib/server/db.js";
+import { triggerNewMessage, triggerMessageDeleted } from "#lib/server/pusher.js";
 import webPush from 'web-push';
-import { ensureServerEnv } from "$lib/server/env";
-import { getClientIp } from "$lib/server/request";
+import { ensureServerEnv } from "#lib/server/env.js";
+import { getClientIp } from "#lib/server/request.js";
 
 const MESSAGE_POST_IP_MAX_ATTEMPTS = 90;
 const MESSAGE_POST_USER_MAX_ATTEMPTS = 30;

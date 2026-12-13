@@ -1,6 +1,16 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
-  "exclude": ["convex/**"],
+  "extends": "$app/tsconfig",
+  "include": [
+    ".svelte-kit/ambient.d.ts",
+    ".svelte-kit/non-ambient.d.ts",
+    "src/**/*.d.ts",
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "vite.config.js",
+    "postcss.config.mjs",
+    "scripts/**/*.js"
+  ],
+  "exclude": ["convex/**", "svelte-src/**", "node_modules/**"],
   "compilerOptions": {
     "allowJs": true,
     "checkJs": false,

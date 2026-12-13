@@ -157,7 +157,7 @@
     let handleViewportChange: (() => void) | null = null;
     
     // Handle visual viewport changes (keyboard opening/closing on mobile)
-    if (typeof visualViewport !== 'undefined') {
+    if (typeof visualViewport !== 'undefined' && visualViewport) {
       handleViewportChange = () => {
         const viewport = visualViewport!;
         const keyboardHeight = window.innerHeight - viewport.height;
@@ -183,7 +183,7 @@
       if (draftSavedTimer) {
         clearTimeout(draftSavedTimer);
       }
-      if (handleViewportChange && typeof visualViewport !== 'undefined') {
+      if (handleViewportChange && typeof visualViewport !== 'undefined' && visualViewport) {
         visualViewport.removeEventListener('resize', handleViewportChange);
         visualViewport.removeEventListener('scroll', handleViewportChange);
       }

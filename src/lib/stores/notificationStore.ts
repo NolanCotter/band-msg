@@ -1,5 +1,5 @@
 import { writable, get } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { isPushSubscribed as checkPushSubscribed, subscribeToPushNotifications, unsubscribeFromPushNotifications } from '../firebase';
 import { apiGet, apiPost } from '../utils/api';
 

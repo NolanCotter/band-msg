@@ -4,7 +4,7 @@
   import { authStore } from '../stores/auth';
   import { convexMessageStore as messageStore } from '../stores/convexMessages';
   import { convexChannelStore } from '../stores/convexChannels';
-  import { parseMarkdown } from '$lib/markdown';
+  import { parseMarkdown } from '#lib/markdown.js';
   import { vibrateMedium } from '../utils/haptics';
   import Avatar from './Avatar.svelte';
   import { fly } from 'svelte/transition';

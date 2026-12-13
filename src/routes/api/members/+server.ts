@@ -1,7 +1,7 @@
 import { json } from "@sveltejs/kit";
-import { getSessionToken } from "$lib/server/auth";
+import { getSessionToken } from "#lib/server/auth.js";
 import { api } from "../../../../convex/_generated/api";
-import { getConvexHttpClient } from "$lib/server/convex";
+import { getConvexHttpClient } from "#lib/server/convex.js";
 
 export async function GET({ url, cookies, locals }: any) {
   const sessionToken = locals.sessionToken;

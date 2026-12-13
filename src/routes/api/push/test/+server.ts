@@ -1,7 +1,7 @@
 import webPush from 'web-push';
-import { ensureServerEnv } from "$lib/server/env";
-import { consumeRateLimit, getPushSubscriptionsForUser, getUserBySession } from "$lib/server/db";
-import { getClientIp } from '$lib/server/request';
+import { ensureServerEnv } from "#lib/server/env.js";
+import { consumeRateLimit, getPushSubscriptionsForUser, getUserBySession } from "#lib/server/db.js";
+import { getClientIp } from '#lib/server/request.js';
 
 const PUSH_TEST_IP_MAX_ATTEMPTS = 5;
 const PUSH_TEST_USER_MAX_ATTEMPTS = 3;

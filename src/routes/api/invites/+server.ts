@@ -1,6 +1,6 @@
 import { json } from "@sveltejs/kit";
-import { consumeRateLimit, createInvite, useInvite } from "$lib/server/db";
-import { getClientIp } from "$lib/server/request";
+import { consumeRateLimit, createInvite, useInvite } from "#lib/server/db.js";
+import { getClientIp } from "#lib/server/request.js";
 
 const INVITE_CREATE_IP_MAX_ATTEMPTS = 20;
 const INVITE_CREATE_USER_MAX_ATTEMPTS = 10;

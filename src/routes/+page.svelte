@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import MessageArea from '../lib/components/MessageArea.svelte';
   import UserList from '../lib/components/UserList.svelte';
   import ChannelSidebar from '../lib/components/ChannelSidebar.svelte';

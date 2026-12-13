@@ -1,11 +1,10 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { env } from '$env/dynamic/private';
-import { createGoogleOAuthState, setGoogleOAuthStateCookie } from '$lib/server/auth';
+import { GOOGLE_CLIENT_ID, GOOGLE_REDIRECT_URI } from '$app/env/private';
+import { createGoogleOAuthState, setGoogleOAuthStateCookie } from '#lib/server/auth.js';
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
-  const GOOGLE_CLIENT_ID = env.GOOGLE_CLIENT_ID || '';
-  const redirectUri = env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
+  const redirectUri = GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
   
   if (!GOOGLE_CLIENT_ID) {
     console.error('ERROR: GOOGLE_CLIENT_ID is not set');
@@ -29,5 +28,5 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   });
 
   const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-  throw redirect(302, authUrl);
+  throw redirect(302, authUrl, { external: true });
 };

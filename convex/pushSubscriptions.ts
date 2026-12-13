@@ -70,10 +70,11 @@ export const unsubscribe = mutation({
     if (!user) throw new Error("Unauthorized");
 
     if (args.endpoint) {
+      const endpoint = args.endpoint;
       // Remove specific subscription
       const subscription = await ctx.db
         .query("pushSubscriptions")
-        .withIndex("by_endpoint", (q) => q.eq("endpoint", args.endpoint))
+        .withIndex("by_endpoint", (q) => q.eq("endpoint", endpoint))
         .first();
 
       if (subscription) {

@@ -1,7 +1,7 @@
 import { json } from "@sveltejs/kit";
-import { addReaction, consumeRateLimit, getMessageReactions, getSqlClient, removeReaction } from "$lib/server/db";
-import { triggerReactionUpdate } from "$lib/server/pusher";
-import { getClientIp } from "$lib/server/request";
+import { addReaction, consumeRateLimit, getMessageReactions, getSqlClient, removeReaction } from "#lib/server/db.js";
+import { triggerReactionUpdate } from "#lib/server/pusher.js";
+import { getClientIp } from "#lib/server/request.js";
 
 const REACTION_POST_IP_MAX_ATTEMPTS = 120;
 const REACTION_POST_SESSION_MAX_ATTEMPTS = 60;

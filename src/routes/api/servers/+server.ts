@@ -1,5 +1,5 @@
 import { json } from "@sveltejs/kit";
-import { listServers } from "$lib/server/db";
+import { listServers } from "#lib/server/db.js";
 
 export async function GET({ locals }: any) {
   const sessionToken = locals.sessionToken;

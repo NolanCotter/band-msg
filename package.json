@@ -14,17 +14,17 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.0.1",
     "@react-stately/utils": "^3.11.0",
-    "@sveltejs/adapter-vercel": "^6.3.3",
-    "@sveltejs/kit": "^2.60.1",
+    "@sveltejs/adapter-vercel": "^7.0.5",
+    "@sveltejs/kit": "^3.5.2",
     "@tailwindcss/typography": "^0.5.19",
     "@types/ws": "^8.18.1",
     "@untitledui/icons": "^0.0.21",
-    "@vercel/analytics": "^2.0.1",
+    "@vercel/analytics": "2.3.0-canary",
     "@vercel/speed-insights": "^2.0.0",
     "bits-ui": "^2.16.3",
     "clsx": "^2.1.1",
     "convex": "^1.41.0",
-    "firebase": "^12.10.0",
+    "firebase": "^13.5.0",
     "postgres": "^3.4.8",
     "pusher": "^5.3.2",
     "pusher-js": "^8.4.0",
@@ -39,21 +39,27 @@
     "ws": "^8.19.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.2.1",
-    "@tailwindcss/vite": "^4.2.1",
+    "@opentelemetry/api": "^1.10.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.15.21",
-    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@types/web-push": "^3.6.4",
     "dotenv": "^17.3.1",
     "postcss": "^8.5.8",
     "svelte-check": "^4.1.1",
-    "tailwindcss": "^4.2.1",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.1.7"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
   },
   "overrides": {
     "cookie": "^1.1.1",
     "devalue": "^5.9.3",
+    "postcss-selector-parser": "^6.1.5",
     "tar": "^8.0.2"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }
